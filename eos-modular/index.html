@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EOS - Enterprise Operating System</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Dynamic Nebula Space Background -->
+  <div class="nebula-bg"></div>
+
+  <div id="app-container">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar glass">
+      <div class="logo-section">
+        <div class="logo-icon">EOS</div>
+        <div class="logo-text">
+          <h1>MAI GARDEN</h1>
+          <span>Operating System</span>
+        </div>
+      </div>
+
+      <nav class="menu-nav">
+        <div class="menu-item active" data-view="map">
+          <i data-lucide="network"></i>
+          <span>Sơ đồ Tổ chức</span>
+        </div>
+        <div class="menu-item" data-view="workspace" id="menu-workspace">
+          <i data-lucide="user-square-2"></i>
+          <span>Không gian làm việc</span>
+        </div>
+        <div class="menu-item" data-view="admin" id="menu-admin">
+          <i data-lucide="shield-check"></i>
+          <span>Quản trị Hệ thống</span>
+        </div>
+      </nav>
+
+      <!-- Current User Profile in Footer -->
+      <div class="sidebar-footer">
+        <div class="user-badge" id="current-user-badge">
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=120" alt="Avatar" id="current-user-avatar">
+          <div class="user-info">
+            <div class="user-name" id="current-user-name">...</div>
+            <div class="user-role" id="current-user-role-display">...</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+      
+      <!-- TOP HEADER -->
+      <header class="top-header glass">
+        <div class="header-left">
+          <div class="search-wrapper">
+            <i data-lucide="search"></i>
+            <input type="text" class="search-input" placeholder="Tìm kiếm nhân sự, phòng ban, ghi chú..." id="global-search">
+            <div class="search-results-dropdown" id="search-dropdown"></div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Role Simulator Selector -->
+          <div class="role-switcher-container">
+            <label for="role-select">Mô phỏng vai trò:</label>
+            <select class="role-select" id="role-select">
+              <option value="OWNER">Chủ sở hữu (Owner)</option>
+              <option value="CEO">Tổng Giám đốc (CEO)</option>
+              <option value="COO">Giám đốc Vận hành (COO)</option>
+              <option value="DIRECTOR_SALES">Giám đốc Khối Kinh doanh</option>
+              <option value="MANAGER_MKT">Trưởng phòng Marketing</option>
+              <option value="LEADER_SEO">Leader SEO</option>
+              <option value="STAFF_SEO">Nhân viên SEO (Văn A)</option>
+              <option value="GUEST">Khách (Guest)</option>
+            </select>
+          </div>
+
+          <!-- Notifications Icon -->
+          <button class="nav-icon-btn" id="notif-btn" title="Thông báo">
+            <i data-lucide="bell"></i>
+            <span class="badge-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- BODY SECTIONS -->
+      <div class="content-body">
+        
+        <!-- SECTION 1: COMPANY MAP -->
+        <section id="map-section" class="view-section active">
+          <div class="section-header">
+            <div>
+              <h2 class="view-title">Company Map</h2>
+              <p class="view-subtitle">Sơ đồ cơ cấu tổ chức và chỉ số hoạt động tổng quan</p>
+            </div>
+            <div class="map-toolbar">
+              <button class="toolbar-btn" id="zoom-in" title="Phóng to"><i data-lucide="zoom-in"></i></button>
+              <button class="toolbar-btn" id="zoom-out" title="Thu nhỏ"><i data-lucide="zoom-out"></i></button>
+              <button class="toolbar-btn" id="zoom-fit" title="Phóng vừa khít"><i data-lucide="maximize"></i></button>
+            </div>
+          </div>
+
+          <div class="map-breadcrumbs" id="map-breadcrumbs-container">
+            <!-- Rendered Dynamically -->
+          </div>
+
+          <div id="map-viewport">
+            <div id="map-canvas">
+              <svg class="map-svg-connectors" id="connectors-svg"></svg>
+              <div id="map-nodes-container">
+                <!-- Rendered Dynamically -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: EMPLOYEE WORKSPACE -->
+        <section id="workspace-section" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="view-title">Employee Workspace</h2>
+              <p class="view-subtitle">Hồ sơ cá nhân, chỉ số KPI/OKR, lịch biểu & nhật ký hoạt động</p>
+            </div>
+          </div>
+          
+          <div id="workspace-content-container">
+            <!-- Rendered Dynamically -->
+          </div>
+        </section>
+
+        <!-- SECTION 3: SYSTEM ADMIN -->
+        <section id="admin-section" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="view-title">Quản trị Hệ thống</h2>
+              <p class="view-subtitle">Cấu hình cơ cấu tổ chức, phân quyền chức danh, quản lý nhân viên & nhật ký thay đổi</p>
+            </div>
+          </div>
+
+          <!-- Admin Tabs -->
+          <div class="admin-tab-bar">
+            <button class="admin-tab active" data-tab="org">Cơ cấu tổ chức</button>
+            <button class="admin-tab" data-tab="titles">Chức danh & Chức vụ</button>
+            <button class="admin-tab" data-tab="employees">Quản lý Nhân viên</button>
+            <button class="admin-tab" data-tab="audit">Nhật ký Thay đổi</button>
+            <button class="admin-tab" data-tab="forms">Trình tạo Biểu mẫu</button>
+            <button class="admin-tab" data-tab="recycle">Thùng rác</button>
+          </div>
+
+          <!-- Admin Tab Panels -->
+          <div class="admin-tab-panels">
+            <div class="tab-panel active" id="panel-org">
+              <!-- Org Management Rendered Dynamically -->
+            </div>
+            
+            <div class="tab-panel" id="panel-titles">
+              <!-- Titles Management Rendered Dynamically -->
+            </div>
+
+            <div class="tab-panel" id="panel-employees">
+              <!-- Employees Management Rendered Dynamically -->
+            </div>
+
+            <div class="tab-panel" id="panel-audit">
+              <!-- Audit Logs Rendered Dynamically -->
+            </div>
+
+            <div class="tab-panel" id="panel-forms">
+              <!-- Form Builder Rendered Dynamically -->
+            </div>
+
+            <div class="tab-panel" id="panel-recycle">
+              <!-- Recycle Bin Rendered Dynamically -->
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- DETAIL DRAWER (SLIDE-IN MODAL) -->
+  <div class="drawer-overlay" id="detail-drawer-overlay"></div>
+  <div class="drawer glass" id="detail-drawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title" id="drawer-title">Chi tiết</h3>
+      <button class="close-btn" id="close-drawer"><i data-lucide="x"></i></button>
+    </div>
+    <div class="drawer-body" id="drawer-body-content">
+      <!-- Dynamic Content -->
+    </div>
+  </div>
+
+  <!-- NOTIFICATION PANEL -->
+  <div class="notification-dropdown glass" id="notification-dropdown">
+    <div class="notif-header">
+      <h4>Thông báo</h4>
+      <button id="clear-notif-btn">Đánh dấu đã đọc</button>
+    </div>
+    <div class="notif-list" id="notif-list-container">
+      <!-- Dynamic list -->
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
